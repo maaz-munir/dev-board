@@ -2,6 +2,7 @@ import { createBoard } from "@/lib/actions";
 
 import { db } from "@/db";
 import { boards } from "@/db/schema";
+import Link from "next/link";
 
 export default async function Home() {
   const boardsList = await db.select().from(boards);
@@ -14,9 +15,11 @@ export default async function Home() {
         <button type="submit">Create Board</button>
       </form>
 
-      <ul>
+      <ul style={{paddingTop: "10px", display: "flex", flexDirection: "column"}}>
         {boardsList.map((board) => (
-          <li key={board.id}>{board.title}</li>
+          <li key={board.id}>
+            <Link href={`/board/${board.id}`}>{board.title}</Link>
+          </li>
         ))}
       </ul>
     </main>
