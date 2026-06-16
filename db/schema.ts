@@ -1,4 +1,5 @@
 import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core"
+import { relations } from "drizzle-orm"
 
 export const boards = sqliteTable("boards", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -26,3 +27,22 @@ export const cards = sqliteTable("cards", {
   title: text("title").notNull(),
   position: integer("position").notNull(),
 })
+
+export const boardsRelations = relations(boards, ({ many }) => ({
+  columns: many(columns),
+}))
+
+export const columnsRelations = relations(columns, ({ one, many }) => ({
+  board: one(boards, {
+    fields: [columns.boardId],
+    references: [boards.id],
+  }),
+  cards: many(cards),
+}))
+
+export const cardsRelations = relations(cards, ({ one }) => ({
+  column: one(columns, {
+    fields: [cards.columnId],
+    references: [columns.id],
+  }),
+}))
