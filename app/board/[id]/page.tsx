@@ -10,6 +10,11 @@ export default async function BoardPage({
     params: Promise <{id: string}> // next js now deals route params as async
 }){
     const { id } = await params
+    const boardId = Number(id)
+
+    if (!Number.isInteger(boardId) || boardId < 0) {
+        notFound()
+    }
 
     const board = await getBoardWithColumnsAndCards(Number(id));
     if (!board){
